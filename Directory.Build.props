@@ -19,6 +19,27 @@
   </PropertyGroup>
 
   <!--
+    Build outputs share one copy of each dependency on disk: every file the build
+    places in a project's output folder (package and project-reference assemblies,
+    content and additional files) is created as a hard link to its source instead
+    of a byte copy, so many projects and worktrees do not multiply the same files.
+    - A hard link works only inside one volume. With the NuGet global packages
+      folder on another volume, or on a file system without hard links, the copy
+      step falls back to a normal copy; the build never fails because of it (the
+      same fallback covers the per-file link limit).
+    - Publish outputs and container images are not affected: they keep
+      independent copies (CreateHardLinksForPublishFilesIfPossible stays unset).
+    - No build or test step may write into a dependency file in an output folder:
+      the write would change the shared source file too.
+  -->
+  <PropertyGroup>
+    <CreateHardLinksForCopyLocalIfPossible>true</CreateHardLinksForCopyLocalIfPossible>
+    <CreateHardLinksForCopyFilesToOutputDirectoryIfPossible>true</CreateHardLinksForCopyFilesToOutputDirectoryIfPossible>
+    <CreateHardLinksForCopyAdditionalFilesIfPossible>true</CreateHardLinksForCopyAdditionalFilesIfPossible>
+    <CreateHardLinksForAdditionalFilesIfPossible>true</CreateHardLinksForAdditionalFilesIfPossible>
+  </PropertyGroup>
+
+  <!--
     REV-001 F-03: a hermetic behaviour run (the TDD inner loop) does not need
     analyzer and code-style gating on the test projects, and that gating is a
     large share of each inner-loop build (×18 test projects). When the hermetic
