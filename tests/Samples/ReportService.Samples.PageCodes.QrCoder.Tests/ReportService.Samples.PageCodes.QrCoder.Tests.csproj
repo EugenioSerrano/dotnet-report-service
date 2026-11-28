@@ -1,10 +1,11 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <!--
-    Unit tests of the opt-in QR example generator: determinism, the fixed version,
+    Unit tests of the sample QR page-code generator: determinism, the fixed version,
     the refusals, the content rules and the worst-case size bound measured through
-    the assembly's own form writer. The only project besides the example itself
-    that touches QRCoder. Hermetic.
+    the assembly's own form writer. The only project besides the sample itself that
+    touches QRCoder. Hermetic; the sample is a ReportService.Samples.* assembly, so
+    this project measures no product assembly.
   -->
   <PropertyGroup>
     <OutputType>Exe</OutputType>
@@ -21,7 +22,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\..\src\Pdf\ReportService.Pdf.PageCodes.QrCoder\ReportService.Pdf.PageCodes.QrCoder.csproj" />
+    <ProjectReference Include="..\..\..\samples\page-codes\ReportService.Samples.PageCodes.QrCoder\ReportService.Samples.PageCodes.QrCoder.csproj" />
     <ProjectReference Include="..\..\..\src\Pdf\ReportService.Pdf.Assembly\ReportService.Pdf.Assembly.csproj" />
   </ItemGroup>
 

@@ -20,6 +20,10 @@ and that anyone can run against a local instance.
   service takes a version with; it is also packed as a .NET tool an author
   installs without the source — see
   [`../docs/template-authoring.md`](../docs/template-authoring.md).
+- `page-codes/` — sample page-code generators a deployment loads as plugins
+  through `PageCodes:Assemblies`; the service ships none. The QR sample
+  (`ReportService.Samples.PageCodes.QrCoder`, built on QRCoder) is the first — see
+  [`page-codes/README.md`](page-codes/README.md).
 - `datasets/` — the seeded synthetic pilot datasets (simple; grouped with
   subtotals; high volume) and the generator that produces them
   reproducibly. The dataset files are generated, not committed;

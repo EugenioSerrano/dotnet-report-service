@@ -815,8 +815,32 @@ worker and the merge worker** (the first takes templates, the second draws):
 |---------|--------|
 | `PageCodes__Assemblies__0`, `__1`, … | load the generators of an assembly at that path. Ship the generator's publish output — the assembly, its own dependencies and its `.deps.json` — in one directory of your image or a mount: the assembly loads in its own context and its dependencies resolve from beside it. The product's own assemblies (the one that defines `IPageCodeGenerator` and any the worker already loaded) are shared with the worker, never loaded from your directory; do not rely on a different version of them. A missing file, a missing dependency or an assembly with no generator stops the worker naming it |
 | `PageCodes__ReferenceGrid__Enabled` | `true` registers `reference-grid`, the product's library-free **reference** generator: a grid derived from the value's hash. It shows what a generator returns; it is not a scannable code |
-| `PageCodes__Examples__QrCoder__Enabled` | `true` registers `qrcoder-qr`, an **example** QR generator built on QRCoder 1.8.0 (MIT). Option `errorCorrection`: `L`, `M` (default), `Q` or `H`; the area must be square |
 | `PageCodes__Disabled__0`, … | remove a registered generator by name |
+
+**The QR sample as a plugin.** The service ships no code type. A QR generator
+built on QRCoder 1.8.0 (MIT) is provided as a sample, in
+`samples/page-codes/ReportService.Samples.PageCodes.QrCoder/`, and loads like any
+other generator:
+
+1. Publish it: `dotnet publish samples/page-codes/ReportService.Samples.PageCodes.QrCoder -c Release -o <dir>`.
+   The output holds the sample's assembly, QRCoder and QRCoder's own dependencies
+   only.
+2. Put `<dir>` in your render worker and merge worker images, or mount it into both.
+3. Give both workers the same setting:
+   `PageCodes__Assemblies__0=<dir>/ReportService.Samples.PageCodes.QrCoder.dll`.
+
+It registers `qrcoder-qr`. Option `errorCorrection`: `L`, `M` (default), `Q` or
+`H`; the area must be square. Its metrics show origin `configured`. The former
+setting `PageCodes__Examples__QrCoder__Enabled` is retired: set to `true`, it stops
+the worker with a message saying how to load the sample instead; any other value is
+ignored.
+
+For the local composition, `PageCodes:Plugins:Directory` names a host directory and
+`PageCodes:Plugins:Assemblies:0`, `:1`, … name assemblies relative to it. The
+composition mounts the directory read-only into every render and merge worker and
+gives each of them the same `PageCodes__Assemblies__N` paths; a missing directory or
+file, an empty, absolute or duplicate entry, or one that leaves the directory stops
+the composition, naming the setting.
 
 Nothing is registered by default. The library a generator uses, its licence,
 and whether the code it draws means the right thing for your business are yours:
