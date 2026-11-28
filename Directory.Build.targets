@@ -16,4 +16,50 @@
     </ItemGroup>
   </Target>
 
+  <!--
+    Files that come from this repository's own projects are copied into an output folder
+    as independent files, never as hard links (Directory.Build.props links the rest).
+    The coverage tool instruments the assembly under measurement in place, in the test
+    project's output folder; as a hard link that assembly would be one physical file shared
+    with the product's own output and every other test project, and parallel coverage runs
+    would collide on it. Package and framework-reference files stay hard links.
+    How: before the SDK's copy-local step, these files are copied to the same destinations
+    from a private list (ReferenceCopyLocalPaths is left untouched, so publish and every
+    other reader see the SDK's list). The SDK step then finds them unchanged and skips them.
+    The after-target keeps the "references were copied" signal that dependent projects use
+    to decide whether they are up to date, which the SDK step would otherwise overwrite.
+  -->
+  <Target Name="CopyProjectReferenceFilesAsIndependentFiles"
+          BeforeTargets="_CopyFilesMarkedCopyLocal"
+          Condition="'@(ReferenceCopyLocalPaths)' != '' AND '$(UseCommonOutputDirectory)' != 'true'">
+    <ItemGroup>
+      <_ProjectReferenceCopyLocal Include="@(ReferenceCopyLocalPaths)"
+                                  Condition="'%(ReferenceCopyLocalPaths.ReferenceSourceTarget)' == 'ProjectReference'" />
+    </ItemGroup>
+    <Copy SourceFiles="@(_ProjectReferenceCopyLocal)"
+          DestinationFiles="@(_ProjectReferenceCopyLocal->'$(OutDir)%(DestinationSubDirectory)%(Filename)%(Extension)')"
+          SkipUnchangedFiles="$(SkipCopyUnchangedFiles)"
+          OverwriteReadOnlyFiles="$(OverwriteReadOnlyFiles)"
+          Retries="$(CopyRetryCount)"
+          RetryDelayMilliseconds="$(CopyRetryDelayMilliseconds)"
+          UseHardlinksIfPossible="false"
+          UseSymboliclinksIfPossible="false"
+          Condition="'@(_ProjectReferenceCopyLocal)' != ''">
+      <Output TaskParameter="DestinationFiles" ItemName="FileWritesShareable" />
+      <Output TaskParameter="CopiedFiles" ItemName="_ProjectReferenceFilesCopied" />
+      <Output TaskParameter="WroteAtLeastOneFile" PropertyName="_ProjectReferenceCopyWrote" />
+    </Copy>
+  </Target>
+
+  <Target Name="KeepProjectReferenceCopySignal"
+          AfterTargets="_CopyFilesMarkedCopyLocal"
+          Condition="'$(_ProjectReferenceCopyWrote)' == 'true'">
+    <ItemGroup>
+      <ReferencesCopiedInThisBuild Include="@(_ProjectReferenceFilesCopied)" />
+    </ItemGroup>
+    <PropertyGroup>
+      <_CopyLocalReferencesCopiedInThisBuild>true</_CopyLocalReferencesCopiedInThisBuild>
+    </PropertyGroup>
+  </Target>
+
 </Project>
