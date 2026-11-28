@@ -1,7 +1,6 @@
 using System.Runtime.Loader;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using ReportService.Pdf.PageCodes.QrCoder;
 using ReportService.Pdf.Verification.PageCodes;
 
 namespace ReportService.Pdf.PageCodes.Hosting.Tests;
@@ -20,10 +19,9 @@ public sealed class PageCodeRegistrationTests
         Assert.Empty(PageCodeRegistration.Build(Configuration()).Names);
 
     [Fact]
-    public void TheReferenceGridAndTheExampleAreRegisteredOnlyWhenEnabled()
+    public void TheReferenceGridIsRegisteredOnlyWhenEnabled()
     {
         Assert.Equal(["reference-grid"], PageCodeRegistration.Build(Configuration(("PageCodes:ReferenceGrid:Enabled", "true"))).Names);
-        Assert.Equal(["qrcoder-qr"], PageCodeRegistration.Build(Configuration(("PageCodes:Examples:QrCoder:Enabled", "true"))).Names);
         Assert.Empty(PageCodeRegistration.Build(Configuration(("PageCodes:ReferenceGrid:Enabled", "false"))).Names);
         Assert.Empty(PageCodeRegistration.Build(Configuration(("PageCodes:ReferenceGrid:Enabled", "yes"))).Names);
     }
@@ -31,13 +29,34 @@ public sealed class PageCodeRegistrationTests
     [Fact]
     public void ADisabledNameIsRemovedLast()
     {
+        var path = Path.Combine(CopyFixture(), FixtureAssembly);
         var registry = PageCodeRegistration.Build(Configuration(
             ("PageCodes:ReferenceGrid:Enabled", "true"),
-            ("PageCodes:Examples:QrCoder:Enabled", "true"),
+            ("PageCodes:Assemblies:0", path),
             ("PageCodes:Disabled", "reference-grid")));
 
-        Assert.Equal([QrCoderPageCodeGenerator.GeneratorName], registry.Names);
+        Assert.Equal([FixtureGenerator], registry.Names);
     }
+
+    [Theory]
+    [InlineData("true")]
+    [InlineData("True")]
+    public void TheRetiredQrExampleSettingStopsTheRegistrationSayingWhatToDoInstead(string value)
+    {
+        var failure = Assert.Throws<PageCodeRegistrationException>(() =>
+            PageCodeRegistration.Build(Configuration(("PageCodes:Examples:QrCoder:Enabled", value))));
+
+        Assert.Contains("PageCodes:Examples:QrCoder:Enabled", failure.Message, StringComparison.Ordinal);
+        Assert.Contains("PageCodes:Assemblies", failure.Message, StringComparison.Ordinal);
+        Assert.Contains("samples/page-codes/ReportService.Samples.PageCodes.QrCoder", failure.Message, StringComparison.Ordinal);
+    }
+
+    [Theory]
+    [InlineData("false")]
+    [InlineData("yes")]
+    [InlineData("")]
+    public void TheRetiredQrExampleSettingWithAnyOtherValueChangesNothing(string value) =>
+        Assert.Empty(PageCodeRegistration.Build(Configuration(("PageCodes:Examples:QrCoder:Enabled", value))).Names);
 
     [Fact]
     public void TheRegistryIsTheServiceTheWorkersResolve()

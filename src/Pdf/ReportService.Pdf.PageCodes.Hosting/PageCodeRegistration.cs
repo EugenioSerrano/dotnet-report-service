@@ -2,7 +2,6 @@ using System.Reflection;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
-using ReportService.Pdf.PageCodes.QrCoder;
 using ReportService.Pdf.Verification.PageCodes;
 
 namespace ReportService.Pdf.PageCodes.Hosting;
@@ -23,11 +22,12 @@ public sealed class PageCodeRegistrationException : Exception
 /// Registers the page-code generators a worker uses, from its configuration:
 /// <list type="bullet">
 /// <item><c>PageCodes:ReferenceGrid:Enabled</c> (default <c>false</c>) - the product's reference generator;</item>
-/// <item><c>PageCodes:Examples:QrCoder:Enabled</c> (default <c>false</c>) - the opt-in QR example;</item>
 /// <item><c>PageCodes:Assemblies</c> - assembly paths whose generators the deployment adds, each loaded
 /// in its own load context with the dependencies beside it;</item>
 /// <item><c>PageCodes:Disabled</c> - generator names removed last.</item>
 /// </list>
+/// The retired setting <c>PageCodes:Examples:QrCoder:Enabled</c> set to <c>true</c> stops the
+/// registration: the QR example is a sample now, loaded through <c>PageCodes:Assemblies</c>.
 /// Nothing is registered by default. The same settings must be given to the worker
 /// that takes templates and to the worker that assembles documents.
 /// </summary>
@@ -35,6 +35,9 @@ public static class PageCodeRegistration
 {
     /// <summary>The configuration section.</summary>
     public const string Section = "PageCodes";
+
+    /// <summary>The retired setting that enabled the QR example when it was part of the product.</summary>
+    public const string RetiredQrExampleSetting = "PageCodes:Examples:QrCoder:Enabled";
 
     /// <summary>Registers the deployment's generator registry.</summary>
     /// <param name="services">The services.</param>
@@ -67,10 +70,11 @@ public static class PageCodeRegistration
 
         if (Enabled(section, "Examples:QrCoder:Enabled"))
         {
-            var example = new QrCoderPageCodeGenerator();
-            registered.Add(new RegisteredPageCodeGenerator(
-                example,
-                PageCodeGeneratorDescriptor.Of(example, PageCodeGeneratorOrigins.Example)));
+            throw new PageCodeRegistrationException(
+                $"the setting '{RetiredQrExampleSetting}' is no longer supported: the QR example is not part of the "
+                + "service any more; publish samples/page-codes/ReportService.Samples.PageCodes.QrCoder and list its "
+                + "assembly under 'PageCodes:Assemblies', identically for the worker that takes templates and the "
+                + "worker that assembles documents");
         }
 
         foreach (var path in Values(section.GetSection("Assemblies")))

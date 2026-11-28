@@ -82,7 +82,6 @@ internal static partial class CoverageFloors
         new("ReportService.TemplateSource", Project: "ReportService.TemplateSource.Tests", LinePercent: 80, BranchPercent: 70, Tier: "standard"),
         new("ReportService.Pdf.Verification", Project: "ReportService.Pdf.Verification.Tests", LinePercent: 90, BranchPercent: 85, Tier: "integrity"),
         new("ReportService.Pdf.PageCodes.Hosting", Project: "ReportService.Pdf.PageCodes.Hosting.Tests", LinePercent: 80, BranchPercent: 70, Tier: "standard"),
-        new("ReportService.Pdf.PageCodes.QrCoder", Project: "ReportService.Pdf.PageCodes.QrCoder.Tests", LinePercent: 80, BranchPercent: 70, Tier: "standard"),
         new("ReportService.Workers.Orchestration", Project: "ReportService.Workers.Orchestration.Tests", LinePercent: 80, BranchPercent: 70, Tier: "standard"),
         new("ReportService.Jobs.Orchestration", Project: "ReportService.Jobs.Orchestration.Tests", LinePercent: 80, BranchPercent: 70, Tier: "standard"),
         new("ReportService.Pdf.Output", Project: "ReportService.Pdf.Output.Tests", LinePercent: 80, BranchPercent: 70, Tier: "standard"),
@@ -107,7 +106,6 @@ internal static partial class CoverageFloors
         ("ReportService.Pdf.Assembly.Tests", ["ReportService.Pdf.Assembly"]),
         ("ReportService.Pdf.Verification.Tests", ["ReportService.Pdf.Verification"]),
         ("ReportService.Pdf.PageCodes.Hosting.Tests", ["ReportService.Pdf.PageCodes.Hosting"]),
-        ("ReportService.Pdf.PageCodes.QrCoder.Tests", ["ReportService.Pdf.PageCodes.QrCoder"]),
         ("ReportService.Migrations.Tests", ["ReportService.Migrations"]),
         ("ReportService.Storage.Tests", ["ReportService.Storage", "ReportService.Storage.Filesystem"]),
         ("ReportService.Uploads.Tests", ["ReportService.Uploads"]),
@@ -148,6 +146,9 @@ internal static partial class CoverageFloors
         // The authoring tool's test project owns the tool, a ReportService.Samples.*
         // assembly the coverlet filter excludes; it is measured for no product assembly.
         "ReportService.Samples.TemplateAuthoring.Tests",
+        // The sample QR page-code generator's test project owns the sample, a
+        // ReportService.Samples.* assembly the coverlet filter excludes.
+        "ReportService.Samples.PageCodes.QrCoder.Tests",
     ];
 
     /// <summary>Whether <paramref name="project"/> is a no-coverage hermetic project.</summary>

@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    A sample page-code generator: QR codes through QRCoder (MIT, exact central pin).
+    It is not part of the product. A deployment that wants it publishes this project
+    and lists the published assembly under PageCodes:Assemblies, identically for the
+    worker that takes templates and the worker that assembles documents; the worker
+    loads it in its own load context with the dependencies beside it. Only the QR
+    module matrix of the library is used, never its image renderers.
+
+    The publish output must carry this assembly, QRCoder and QRCoder's own
+    dependencies only - never a product assembly or a package of the product's graph,
+    which the worker already holds and shares with the plugin. Three settings keep it
+    that way: EnableDynamicLoading (a plugin's .deps.json and private dependencies),
+    DisableTransitiveProjectReferences (the contract project's own project references
+    stay out), and Private="false" with ExcludeAssets="runtime" on the contract
+    reference (neither the contract assembly nor its packages are copied).
+  -->
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <DisableTransitiveProjectReferences>true</DisableTransitiveProjectReferences>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="QRCoder" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\src\Pdf\ReportService.Pdf.Verification\ReportService.Pdf.Verification.csproj"
+                      Private="false" ExcludeAssets="runtime" />
+  </ItemGroup>
+
+</Project>

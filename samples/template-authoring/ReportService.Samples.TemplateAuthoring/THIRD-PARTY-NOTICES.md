@@ -12,7 +12,6 @@ package itself is under the MIT licence.
 | Handlebars.Net | 2.4.3 | MIT |
 | Microsoft.Bcl.AsyncInterfaces | 6.0.0 | MIT |
 | Microsoft.Playwright | 1.63.0 | MIT |
-| Microsoft.Win32.SystemEvents | 6.0.0 | MIT |
 | NexusRpc | 0.4.0 | MIT |
 | NodaTime | 3.3.1 | Apache-2.0 |
 | Npgsql | 10.0.3 | PostgreSQL |
@@ -20,9 +19,7 @@ package itself is under the MIT licence.
 | Parlot | 1.5.2 | BSD-3-Clause |
 | PDFsharp | 6.2.4 | MIT |
 | PdfPig | 0.1.16 | Apache-2.0 |
-| QRCoder | 1.8.0 | MIT |
 | Scriban | 7.5.1 | BSD-2-Clause |
-| System.Drawing.Common | 6.0.0 | MIT |
 | Temporalio | 1.21.0 | MIT |
 | TimeZoneConverter | 7.2.0 | MIT |
 | YamlDotNet | 18.1.0 | MIT |

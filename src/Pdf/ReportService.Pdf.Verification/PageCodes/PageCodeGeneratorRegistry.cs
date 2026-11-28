@@ -8,9 +8,6 @@ public static class PageCodeGeneratorOrigins
     /// <summary>The product's library-free reference generator.</summary>
     public const string Reference = "reference";
 
-    /// <summary>An example generator the product ships, enabled by configuration.</summary>
-    public const string Example = "example";
-
     /// <summary>A generator loaded from an assembly the deployment's configuration names.</summary>
     public const string Configured = "configured";
 }

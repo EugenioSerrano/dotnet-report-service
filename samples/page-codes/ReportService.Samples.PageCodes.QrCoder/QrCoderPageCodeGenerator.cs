@@ -2,7 +2,7 @@ using System.Text;
 using QRCoder;
 using ReportService.Pdf.Verification.PageCodes;
 
-namespace ReportService.Pdf.PageCodes.QrCoder;
+namespace ReportService.Samples.PageCodes.QrCoder;
 
 /// <summary>
 /// The example QR generator (<c>qrcoder-qr</c>). Option <c>errorCorrection</c>:

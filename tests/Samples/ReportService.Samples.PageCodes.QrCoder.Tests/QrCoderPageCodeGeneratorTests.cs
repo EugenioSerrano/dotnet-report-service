@@ -2,7 +2,7 @@ using System.Text;
 using ReportService.Pdf.Assembly.PageCodes;
 using ReportService.Pdf.Verification.PageCodes;
 
-namespace ReportService.Pdf.PageCodes.QrCoder.Tests;
+namespace ReportService.Samples.PageCodes.QrCoder.Tests;
 
 public sealed class QrCoderPageCodeGeneratorTests
 {

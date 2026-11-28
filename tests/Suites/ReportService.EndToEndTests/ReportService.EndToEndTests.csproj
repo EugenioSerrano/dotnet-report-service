@@ -40,4 +40,20 @@
     <ProjectReference Include="..\..\Support\ReportService.Testing\ReportService.Testing.csproj" />
   </ItemGroup>
 
+  <!--
+    The sample QR page-code generator, published as a plugin beside the tests for the
+    plugin case: the composition mounts page-code-plugins/ into the render and merge
+    workers. It is never referenced as an assembly, so the test process loads it only
+    through the product's plugin loader, from that directory.
+  -->
+  <Target Name="PublishPageCodePluginSample" AfterTargets="Build">
+    <!-- Restore in its own evaluation (a distinct global property), then publish. -->
+    <MSBuild Projects="..\..\..\samples\page-codes\ReportService.Samples.PageCodes.QrCoder\ReportService.Samples.PageCodes.QrCoder.csproj"
+             Targets="Restore"
+             Properties="Configuration=$(Configuration);_PageCodePluginRestore=true" />
+    <MSBuild Projects="..\..\..\samples\page-codes\ReportService.Samples.PageCodes.QrCoder\ReportService.Samples.PageCodes.QrCoder.csproj"
+             Targets="Publish"
+             Properties="Configuration=$(Configuration);PublishDir=$(TargetDir)page-code-plugins/qrcoder/" />
+  </Target>
+
 </Project>

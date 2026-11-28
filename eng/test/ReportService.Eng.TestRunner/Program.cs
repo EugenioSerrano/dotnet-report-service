@@ -35,7 +35,6 @@ internal static partial class Program
         "tests/ReportService.Migrations.Tests/ReportService.Migrations.Tests.csproj",
         "tests/Pdf/ReportService.Pdf.Verification.Tests/ReportService.Pdf.Verification.Tests.csproj",
         "tests/Pdf/ReportService.Pdf.PageCodes.Hosting.Tests/ReportService.Pdf.PageCodes.Hosting.Tests.csproj",
-        "tests/Pdf/ReportService.Pdf.PageCodes.QrCoder.Tests/ReportService.Pdf.PageCodes.QrCoder.Tests.csproj",
         "tests/Rendering/ReportService.PdfOracle.Tests/ReportService.PdfOracle.Tests.csproj",
         "tests/Pdf/ReportService.Rendering.Tests/ReportService.Rendering.Tests.csproj",
         "tests/Platform/ReportService.Storage.Tests/ReportService.Storage.Tests.csproj",
@@ -58,6 +57,9 @@ internal static partial class Program
         // take's refusals, in-process with no browser. A no-coverage hermetic project:
         // the tool is a ReportService.Samples.* assembly the coverlet filter excludes.
         "tests/Samples/ReportService.Samples.TemplateAuthoring.Tests/ReportService.Samples.TemplateAuthoring.Tests.csproj",
+        // The sample QR page-code generator's cases. A no-coverage hermetic project:
+        // the sample is a ReportService.Samples.* assembly the coverlet filter excludes.
+        "tests/Samples/ReportService.Samples.PageCodes.QrCoder.Tests/ReportService.Samples.PageCodes.QrCoder.Tests.csproj",
     ];
 
     /// <summary>The rendering regression suite: the printed core tier and the independent judge, in their own images.</summary>

@@ -224,6 +224,21 @@ if (bool.TryParse(builder.Configuration["PageCodes:ReferenceGrid:Enabled"], out 
     }
 }
 
+// A deployment's own generators reach both workers the same way: the composition mounts
+// the plugin directory it is given read-only into every render and merge worker and gives
+// each of them the same assembly paths (see PageCodePlugins). Nothing is mounted by default.
+if (await PageCodePlugins.DescribeAsync(builder.Configuration) is { } pageCodePlugins)
+{
+    foreach (var worker in renderWorkers.Concat(mergeWorkers))
+    {
+        worker.WithBindMount(pageCodePlugins.MountSource, PageCodePlugins.ContainerPath, isReadOnly: true);
+        foreach (var (name, value) in pageCodePlugins.Environment)
+        {
+            worker.WithEnvironment(name, value);
+        }
+    }
+}
+
 // Orchestration worker: a host process on the orchestration and data queues; ready once
 // the engine answers and the metadata database is at the version the code expects.
 // One stored-size limit is given to both the API and this worker: a body accepted by
