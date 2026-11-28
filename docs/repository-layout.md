@@ -214,7 +214,6 @@ git-ignored as well.
 | Aspire | 17.0.0 | Local development composition; requires the .NET 11 SDK |
 | Temporal | .NET SDK 1.21.0; dev server image `temporalio/temporal:1.9.1`; production reference server 1.32.x with PostgreSQL | |
 | PostgreSQL | 18 (client Npgsql 10.0.3) | |
-| Cache | Valkey 9.1 | Redis protocol — Redis works as well |
 | Playwright / Chromium | Playwright 1.63.0 → Chromium 153 | Installed into the PDF base image at build time; the worker image is built on it by the .NET SDK |
 | Paged.js | 0.4.3 | Vendored in the render image; no Node.js at runtime |
 
@@ -233,7 +232,6 @@ the metadata database connect with Npgsql and run explicit SQL with Dapper.
 | Image | Tag | Used by |
 |-------|-----|---------|
 | PostgreSQL | `postgres:18.6` | Local composition (metadata database); integration tests |
-| Valkey | `valkey/valkey:9.1.2` | Local composition (distributed cache); integration tests |
 | Temporal development server | `temporalio/temporal:1.9.1` | Local composition (`server start-dev`); integration tests |
 | .NET SDK | `mcr.microsoft.com/dotnet/sdk:11.0.100-resolute` | Build stage of the PDF base image |
 | ASP.NET Core runtime | `mcr.microsoft.com/dotnet/aspnet:11.0.0-resolute` | Base of the PDF base image (and of every .NET image) |

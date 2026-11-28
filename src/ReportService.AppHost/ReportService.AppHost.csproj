@@ -26,7 +26,6 @@
 
   <ItemGroup>
     <PackageReference Include="Aspire.Hosting.PostgreSQL" />
-    <PackageReference Include="Aspire.Hosting.Valkey" />
   </ItemGroup>
 
   <ItemGroup>

@@ -55,9 +55,6 @@ var metadataConnection = ReferenceExpression.Create(
 var migrations = builder.AddProject<Projects.ReportService_Migrations>("migrations")
     .WithEnvironment("ConnectionStrings__reportservice", metadataConnection)
     .WaitFor(metadataDb);
-// Distributed cache (Valkey 9.1, Redis protocol).
-var cache = builder.AddValkey("cache")
-    .WithImage(pins.Cache.Image, pins.Cache.Tag);
 
 // Temporal development server (official CLI image).
 var temporal = builder.AddContainer("temporal", pins.WorkflowEngine.Image, pins.WorkflowEngine.Tag)
@@ -282,14 +279,12 @@ var api = builder.AddProject<Projects.ReportService_Api>("api")
     .WithEnvironment("Database__ExpectedSchemaVersion", MigrationCatalog.ExpectedVersion)
     .WithEnvironment("Uploads__MaxStoredBytes", maxStoredBytes)
     .WithEnvironment("Uploads__VerificationDeadline", verificationDeadline)
-    .WithReference(cache)
     .WithEnvironment("Storage__Provider", SharedStorageRoot.Provider)
     .WithEnvironment("Storage__Filesystem__Root", storage.HostPath)
     .WithEnvironment("Storage__Filesystem__CreateIfMissing", "true")
     .WithEnvironment("Storage__Diagnostics__Enabled", "true")
     .WithEnvironment("Telemetry__Diagnostics__Enabled", "true")
     .WithEnvironment("Telemetry__Diagnostics__ExportIntervalMilliseconds", "2000")
-    .WaitFor(cache)
     .WaitForCompletion(migrations)
     .WithHttpHealthCheck("/health")
     .WithReference(orchestrationWorker);

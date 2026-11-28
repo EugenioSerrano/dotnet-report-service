@@ -145,7 +145,6 @@ flowchart TB
         PG[("PostgreSQL\nmetadata")]
         TS[("Temporal\nserver")]
         OS[("Object storage\nS3 · Azure Blob · Filesystem")]
-        RD[("Valkey\ntemplate cache")]
         TR["Templates repo\n(GitHub + CI)"]
     end
     CS --> GW --> API
@@ -155,7 +154,6 @@ flowchart TB
     TS --> WF
     WF --> WD & WH & WP & WM & WX
     WD & WH & WP & WM & WX --> OS
-    WH & WP --> RD
     TR -->|publishes immutable packages| OS
 ```
 
@@ -167,7 +165,6 @@ flowchart TB
 | **Temporal** | Durable, deterministic orchestration of each job | Workflows exchange only references and small metadata; activities do the I/O |
 | **Workers** | One task queue per cost type: `report-data`, `report-html`, `report-pdf-rendering`, `report-pdf-merge`, `report-xlsx` | PDF workers run one Chromium each and scale independently; light workers may share a process |
 | **Object storage** | Snapshots, blocks, intermediates, outputs, published template packages | Injectable providers: S3-compatible, Azure Blob Storage, Filesystem (the local/dev default). Each provider declares its capabilities (signed URLs, conditional commit) |
-| **Valkey** (Redis protocol) | Shared cache of template packages and metadata across workers | A cache miss or outage never blocks rendering: object storage is the source of truth. Adopters may run Redis instead |
 | **Templates repository** | Source of templates; CI validates and publishes immutable packages | GitHub is the *source*, never a runtime dependency |
 
 Observability is OpenTelemetry-based (logs, traces, metrics per job, block,
@@ -451,7 +448,7 @@ are planned after the MVP.
   on a PDF, 256 KiB per text value and 1 MiB per image data URI. The other
   shipped defaults are starting hypotheses (5-minute block timeout, 2
   concurrent blocks, 1 render per PDF worker); measure before relying on them.
-- **PostgreSQL**, **Temporal** and **Valkey** (or Redis) connection settings.
+- **PostgreSQL** and **Temporal** connection settings.
   The service keeps its own records in a database and a login role of its own,
   neither of which may be the workflow engine's; the role is not a superuser and
   owns its database. Supply its connection string as
@@ -490,7 +487,7 @@ datasets. It commits to **no SLA**.
 |-----------|----------|
 | **Stage 0 — spikes** | Solution skeleton and Aspire AppHost; LTS-first version matrix; measured spikes for the incremental parser, template engines per record, Paged.js + Chromium on Linux (vs. native `@page` margin boxes), page subtotals, global numbering, PDF merge (PDFsharp vs. qpdf), XLSX writer (MiniExcel vs. Open XML SDK), Markdown conversion routes; seeded synthetic pilot datasets |
 | **MVP — first durable path** | Upload sessions, idempotent job creation, durable dispatch to Temporal, immutable template packages with the three engines, separate PDF worker, status and download, restart resilience, observability baseline, Filesystem storage provider — for a small single-block report |
-| **v1 — first operational version** | Streaming validation, partitioning and durable block index, bounded concurrency and ordered merge, page/group/carried-forward totals, global numbering, cancellation, HTML / raw XLSX / Markdown outputs, per-output status, retention and cleanup, authorization on the declared consumer, S3 and Azure Blob providers, Valkey cache, measured limits, OpenAPI and runbooks, local Kubernetes test |
+| **v1 — first operational version** | Streaming validation, partitioning and durable block index, bounded concurrency and ordered merge, page/group/carried-forward totals, global numbering, cancellation, HTML / raw XLSX / Markdown outputs, per-output status, retention and cleanup, authorization on the declared consumer, S3 and Azure Blob providers, measured limits, OpenAPI and runbooks, local Kubernetes test |
 | **v2 — extensions** | Excel template rendering, Razor with an isolation model, webhooks, administrative capabilities, autoscaling; candidates: pluggable authentication, purge-on-demand and download audit |
 | **Backlog** | E-mail delivery, own Markdown templates, continuous layout across blocks, advanced Excel, broker integration, cross-references with page numbers, inline small-data shortcut |
 
@@ -519,7 +516,7 @@ progress.
 | PDF | Playwright 1.63 + headless Chromium 153 baked into the worker image; Paged.js 0.4.3 for pagination (native Chromium `@page` margin boxes evaluated in Stage 0) |
 | Template engines | Scriban, Handlebars.Net, Fluid (Liquid) — peers, no default; Razor later |
 | Object storage | Injectable providers: S3-compatible, Azure Blob Storage, Filesystem |
-| Cache | Valkey 9.1 for template packages (Redis protocol — Redis works as well) |
+| Cache | None — the product ships no cache client and the default composition starts no cache; a distributed cache would need a new measured ADR (ADR-061 §3.7) |
 | PDF merge / stamping, XLSX writer, Markdown | Chosen after the Stage 0 spikes; candidates are permissive-licensed only (PDFsharp, qpdf, MiniExcel, Open XML SDK, ReverseMarkdown) |
 | Chunk layout | `page-boundary` with group/section-boundary cuts; continuous layout is backlog |
 
@@ -588,7 +585,6 @@ output before any resource starts. It then starts, on the local machine only:
   worker start only after it succeeded;
 - `postgres` — PostgreSQL 18 with the `reportservice` database, owned by the
   `reportservice` login role, which is not a superuser;
-- `cache` — Valkey 9.1;
 - `temporal` — the Temporal development server (gRPC on 7233, web UI on 8233
   inside the container);
 - `render-worker` — the PDF render worker container, built by the .NET SDK on
@@ -600,7 +596,7 @@ output before any resource starts. It then starts, on the local machine only:
 The console prints the dashboard URL (with its login link); the dashboard
 shows every resource, its health and its logs. The composition is up when
 every resource is healthy there and the migrator has exited successfully. The API
-waits for PostgreSQL, the migrator and Valkey: it never depends on the workflow
+waits for PostgreSQL and the migrator: it never depends on the workflow
 engine, so its `/health` answering `Healthy` does not say anything about the
 workers. The API and the orchestration worker are ready only while the metadata
 database is at the version the build expects; each worker is ready only while the
