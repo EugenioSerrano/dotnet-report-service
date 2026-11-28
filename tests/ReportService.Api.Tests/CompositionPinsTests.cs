@@ -1,14 +1,14 @@
+using System.Text.Json;
 using ReportService.Testing;
 
 namespace ReportService.Api.Tests;
 
-/// <summary>Reading the composition's pinned images, as the integration suite does.</summary>
+/// <summary>Reading the composition's pinned images, as the tests do.</summary>
 public sealed class CompositionPinsTests : IDisposable
 {
     private const string CompletePins = """
         {
           "database": { "image": "db-image", "tag": "1.0" },
-          "cache": { "image": "cache-image", "tag": "2.0" },
           "workflowEngine": { "image": "engine-image", "tag": "3.0" }
         }
         """;
@@ -22,12 +22,23 @@ public sealed class CompositionPinsTests : IDisposable
     {
         var pins = CompositionPins.Load();
 
-        foreach (var image in new[] { pins.Database, pins.Cache, pins.WorkflowEngine })
+        foreach (var image in new[] { pins.Database, pins.WorkflowEngine })
         {
             Assert.False(string.IsNullOrWhiteSpace(image.Image));
             Assert.False(string.IsNullOrWhiteSpace(image.Tag));
             Assert.Equal($"{image.Image}:{image.Tag}", image.Reference);
         }
+    }
+
+    [Fact]
+    public void RepositoryPinsDeclareNoCacheEntry()
+    {
+        var path = Path.Combine(RepositoryPaths.Root, CompositionPins.RelativePath);
+        using var document = JsonDocument.Parse(File.ReadAllText(path));
+
+        var entries = document.RootElement.EnumerateObject().Select(entry => entry.Name).ToArray();
+
+        Assert.Equal(new[] { "database", "workflowEngine" }, entries);
     }
 
     [Fact]
@@ -38,7 +49,6 @@ public sealed class CompositionPinsTests : IDisposable
         var pins = CompositionPins.Read(path);
 
         Assert.Equal(new PinnedImage("db-image", "1.0"), pins.Database);
-        Assert.Equal(new PinnedImage("cache-image", "2.0"), pins.Cache);
         Assert.Equal("engine-image:3.0", pins.WorkflowEngine.Reference);
     }
 
@@ -55,18 +65,18 @@ public sealed class CompositionPinsTests : IDisposable
     [Fact]
     public void EmptyTagFailsNamingTheFileAndTheField()
     {
-        var path = _directory.Write("composition-pins.json", CompletePins.Replace("\"2.0\"", "\" \"", StringComparison.Ordinal));
+        var path = _directory.Write("composition-pins.json", CompletePins.Replace("\"3.0\"", "\" \"", StringComparison.Ordinal));
 
         var failure = Assert.Throws<InvalidOperationException>(() => CompositionPins.Read(path));
 
         Assert.Contains(path, failure.Message, StringComparison.Ordinal);
-        Assert.Contains("cache.tag", failure.Message, StringComparison.Ordinal);
+        Assert.Contains("workflowEngine.tag", failure.Message, StringComparison.Ordinal);
     }
 
     [Fact]
     public void MissingEntryFailsNamingTheEntry()
     {
-        var path = _directory.Write("composition-pins.json", """{ "database": { "image": "a", "tag": "1" }, "cache": { "image": "b", "tag": "2" } }""");
+        var path = _directory.Write("composition-pins.json", """{ "database": { "image": "a", "tag": "1" } }""");
 
         var failure = Assert.Throws<InvalidOperationException>(() => CompositionPins.Read(path));
 

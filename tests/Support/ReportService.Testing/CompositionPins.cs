@@ -14,7 +14,7 @@ public sealed record PinnedImage(string Image, string Tag)
 /// read from the same file the composition reads, so the tests start exactly
 /// the versions the composition runs.
 /// </summary>
-public sealed record CompositionPins(PinnedImage Database, PinnedImage Cache, PinnedImage WorkflowEngine)
+public sealed record CompositionPins(PinnedImage Database, PinnedImage WorkflowEngine)
 {
     /// <summary>The pins file, relative to the repository root.</summary>
     public static readonly string RelativePath = Path.Combine("src", "ReportService.AppHost", "composition-pins.json");
@@ -45,7 +45,6 @@ public sealed record CompositionPins(PinnedImage Database, PinnedImage Cache, Pi
         {
             return new CompositionPins(
                 ReadImage(document.RootElement, "database", path),
-                ReadImage(document.RootElement, "cache", path),
                 ReadImage(document.RootElement, "workflowEngine", path));
         }
     }

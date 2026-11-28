@@ -19,7 +19,7 @@ failed.
 | Level | Projects | May reach | Command |
 |-------|----------|-----------|---------|
 | **Hermetic** - unit and component tests | `ReportService.Api.Tests`, `ReportService.Data.Tests`, `ReportService.DataContract.Tests`, `ReportService.Fixtures.Tests`, `ReportService.Jobs.Tests`, `ReportService.Jobs.Orchestration.Tests`, `ReportService.Html.Tests`, `ReportService.Migrations.Tests`, `ReportService.Pdf.Assembly.Tests`, `ReportService.Pdf.Output.Tests`, `ReportService.Pdf.Verification.Tests`, `ReportService.Pdf.PageCodes.Hosting.Tests`, `ReportService.PdfOracle.Tests`, `ReportService.Rendering.Tests`, `ReportService.Storage.Tests`, `ReportService.TemplatePackages.Tests`, `ReportService.TemplateSource.Tests`, `ReportService.TemplateChecks.Tests`, `ReportService.Templates.Tests`, `ReportService.Uploads.Tests`, `ReportService.Workers.Orchestration.Tests`, `ReportService.Workers.Merge.Tests`, `ReportService.Workers.Pdf.Tests` (one `ReportService.<Area>.Tests` per product project, each the only project that measures its own assembly), and `ReportService.PdfStructure.Tests` (the hermetic PDF structure verification over the committed golden PDFs); the sample tests under `tests/Samples/` - `ReportService.Samples.TemplateAuthoring.Tests` and `ReportService.Samples.PageCodes.QrCoder.Tests` - run in this level too, measured for no product assembly | nothing outside the test process; files only under a temporary directory unique to each test; the committed golden PDFs read in-process | `dotnet run --project eng/test/ReportService.Eng.TestRunner -- hermetic [--degree <n>] [--sequential --reason "<text>"] [--coverage-role <measure\|verification>]` |
-| **Integration** — one real dependency at a time | `ReportService.IntegrationTests` | PostgreSQL, Valkey and the Temporal development server, each in its own container; the API and the orchestration worker hosted in the test process against them; a storage root in the test's temporary area; the render worker image the startup class publishes from the render worker's entry project on the PDF base, run as a container | `dotnet run --project eng/test/ReportService.Eng.TestRunner -- integration` |
+| **Integration** — one real dependency at a time | `ReportService.IntegrationTests` | PostgreSQL and the Temporal development server, each in its own container; the API and the orchestration worker hosted in the test process against them; a storage root in the test's temporary area; the render worker image the startup class publishes from the render worker's entry project on the PDF base, run as a container | `dotnet run --project eng/test/ReportService.Eng.TestRunner -- integration` |
 | **Rendering** — every printed document judged | `ReportService.RenderingTests` | the rendering host image and the judge image, built once per run on the PDF base and started as one-shot containers; the core tier of the fixture library and the known-bad controls | `dotnet run --project eng/test/ReportService.Eng.TestRunner -- rendering` |
 | **End-to-end** — the whole local composition | `ReportService.EndToEndTests` | the composition of [`../src/ReportService.AppHost/`](../src/ReportService.AppHost/), started from the test | `dotnet run --project eng/test/ReportService.Eng.TestRunner -- e2e` |
 | **Performance / NFR** — the on-demand heavy cases | `ReportService.PerformanceTests` (`tests/Suites/`) | bounded-memory and large-buffer cases that prove a resource bound in-process (the download, upload-verification and object-store memory cases over a large source; the guarded writer's large-buffer refusal; the data pass's hostile inputs at the record bound, and the same inputs with a one-million-record snapshot in a Linux container capped at 128 MiB, which needs a container runtime; the worst-case render-guard fixtures of a header and a record at their bounds, per engine); the reference environment for a comparable figure | `dotnet run --project eng/test/ReportService.Eng.TestRunner -- performance --timeout <mm:ss>` |
@@ -368,8 +368,8 @@ Every run writes its evidence under `artifacts/test-results/<yyMMdd-HHmm>/`
     workers would drain one another's tasks; per-test isolation could not be
     proven without rewriting every worker host's namespace, so Temporal keeps its
     per-class engine (the safe outcome; isolation is never traded for speed).
-  - **Valkey** (one reachability-smoke class) and the **filesystem storage**
-    (a per-test temp root, not a container) are unchanged.
+  - **The filesystem storage** (a per-test temp root, not a container) is
+    unchanged.
   - **Order-randomized covering run (contamination is often order-dependent).**
     The built-in xUnit v3 run seed randomizes test-case order within a collection
     but does not reorder whole classes/collections; `Shared/SeedTestCollectionOrderer.cs`
@@ -406,7 +406,7 @@ Every run writes its evidence under `artifacts/test-results/<yyMMdd-HHmm>/`
 - **Unit and component tests**, one project per `src/` project.
 - **Cross-cutting suites by kind:**
   - `ReportService.IntegrationTests` — runs against real dependencies
-    (PostgreSQL, Valkey, Temporal; object storage when it exists).
+    (PostgreSQL, Temporal; object storage when it exists).
   - `ReportService.EndToEndTests` — starts the whole local composition.
   - `ReportService.RenderingTests` (planned) — renders templates and compares
     the resulting documents (HTML, PDF, XLSX, Markdown).

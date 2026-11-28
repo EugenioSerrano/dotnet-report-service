@@ -7,7 +7,7 @@ changed while the service runs.
 ```mermaid
 flowchart TB
     subgraph HOST["Host processes (local composition)"]
-        API["API<br/>HTTP, metadata database, cache<br/>no workflow-engine client"]
+        API["API<br/>HTTP, metadata database<br/>no workflow-engine client"]
         ORCH["Orchestration worker<br/>task queues report-orchestration, report-data"]
         MIG["Migrator<br/>one-shot: applies the schema"]
     end
@@ -18,11 +18,9 @@ flowchart TB
         MRG["Merge worker<br/>task queue report-pdf-merge"]
     end
     PG[("PostgreSQL")]
-    VK[("Valkey")]
     TM[("Temporal")]
     MIG --> PG
     API --> PG
-    API --> VK
     ORCH --> PG
     ORCH --> TM
     PDF --> TM
@@ -149,8 +147,8 @@ configuration.
 
 The API's `/health` body is the same JSON shape. It does **not** depend on the
 workflow engine: the API starts and is ready with the engine stopped. In the
-local composition the API waits for PostgreSQL, the migrator's successful exit
-and Valkey.
+local composition the API waits for PostgreSQL and the migrator's successful
+exit.
 
 ```json
 {

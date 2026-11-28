@@ -11,7 +11,6 @@
 
   <ItemGroup>
     <PackageVersion Include="Aspire.Hosting.PostgreSQL" Version="17.0.0" />
-    <PackageVersion Include="Aspire.Hosting.Valkey" Version="17.0.0" />
     <PackageVersion Include="Corvus.Text.Json" Version="5.6.1" />
     <PackageVersion Include="Dapper" Version="2.1.89" />
     <PackageVersion Include="Fluid.Core" Version="2.40.0" />

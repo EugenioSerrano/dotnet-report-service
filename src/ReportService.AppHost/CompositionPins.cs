@@ -8,10 +8,9 @@ internal sealed record PinnedImage(string Image, string Tag);
 /// <summary>
 /// The container images the composition starts for its dependencies, read from
 /// <c>composition-pins.json</c> next to this project. The same file is read by
-/// the integration tests, so the composition and the tests start the same
-/// versions.
+/// the tests, so the composition and the tests start the same versions.
 /// </summary>
-internal sealed record CompositionPins(PinnedImage Database, PinnedImage Cache, PinnedImage WorkflowEngine)
+internal sealed record CompositionPins(PinnedImage Database, PinnedImage WorkflowEngine)
 {
     public const string FileName = "composition-pins.json";
 
@@ -38,7 +37,6 @@ internal sealed record CompositionPins(PinnedImage Database, PinnedImage Cache, 
         {
             return new CompositionPins(
                 ReadImage(document.RootElement, "database", path),
-                ReadImage(document.RootElement, "cache", path),
                 ReadImage(document.RootElement, "workflowEngine", path));
         }
     }
