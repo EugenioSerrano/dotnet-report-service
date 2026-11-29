@@ -7,6 +7,7 @@
   <Folder Name="/samples/">
     <Project Path="samples/datasets/ReportService.Samples.DatasetGenerator/ReportService.Samples.DatasetGenerator.csproj" />
     <Project Path="samples/page-codes/ReportService.Samples.PageCodes.QrCoder/ReportService.Samples.PageCodes.QrCoder.csproj" />
+    <Project Path="samples/priority-demo/ReportService.Samples.PriorityDemo/ReportService.Samples.PriorityDemo.csproj" />
     <Project Path="samples/template-authoring/ReportService.Samples.TemplateAuthoring/ReportService.Samples.TemplateAuthoring.csproj" />
   </Folder>
   <Folder Name="/src/">

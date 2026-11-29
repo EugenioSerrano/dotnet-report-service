@@ -46,6 +46,13 @@ of its number, printed as inline SVG. Their `sample.json` is written by hand
 explained in
 [Printing a batch of invoices](../../docs/template-authoring.md#printing-a-batch-of-invoices).
 
+`invoice-batch` also declares the multi-block numbering contract
+(`outputs.pdf.numbering`: a bottom-margin area, the packaged Liberation Sans at
+9 pt, `Page {X} of {Y}` in `en-US`) and ships the font at
+`fonts/LiberationSans-Regular.ttf` with its SIL OFL 1.1 licence in
+[`invoice-batch/NOTICE.md`](invoice-batch/NOTICE.md), so a batch split into
+several blocks can be stamped with the global numbering.
+
 
 **The charts sample.** `invoice-charts` is a Liquid batch of six invoices, each
 drawing monthly consumption bars with a trend line and an average line, and a
