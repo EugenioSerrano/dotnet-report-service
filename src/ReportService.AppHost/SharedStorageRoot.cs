@@ -54,12 +54,7 @@ internal sealed record SharedStorageRoot(string HostPath, string MountSource)
     // Asks the engine what it is; only reads, never changes anything.
     internal static async Task<bool> IsDockerDesktopAsync(CancellationToken cancellationToken)
     {
-        var startInfo = new ProcessStartInfo("docker")
-        {
-            RedirectStandardOutput = true,
-            RedirectStandardError = true,
-            UseShellExecute = false,
-        };
+        var startInfo = ChildProcess.StartInfo("docker");
         foreach (var argument in new[] { "info", "--format", "{{.OperatingSystem}}" })
         {
             startInfo.ArgumentList.Add(argument);
