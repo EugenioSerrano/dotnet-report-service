@@ -29,6 +29,11 @@ and that anyone can run against a local instance.
   reproducibly. The dataset files are generated, not committed;
   `datasets/SHA256SUMS` holds their expected hashes and is the
   reproducibility contract — see [`datasets/README.md`](datasets/README.md).
+- `priority-demo/` — a runnable console demo of the priority feature: against
+  a local composition with one worker per class it submits a large
+  `invoice-batch` at `low` and N `invoice-qr` one-page reports at `normal`
+  together, and writes the N + 1 PDFs into the directory it is run from — see
+  [`priority-demo/README.md`](priority-demo/README.md).
 
 ## What does not go here
 
