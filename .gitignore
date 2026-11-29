@@ -71,8 +71,8 @@ samples/datasets/header-items-v1.*.json
 # Template source root of the local composition (the source class, mounted read-only into the PDF worker)
 .template-source/
 
-# The priority demo's generated report data and its results (the example keeps them; never committed)
-samples/priority-demo/data/
+# The priority demo's generated PDFs (the example keeps them; never committed).
+# Its data is the committed reference of covering run 5 (samples/priority-demo/data).
 samples/priority-demo/output/
 
 # Visual Studio per-user state (never committed)

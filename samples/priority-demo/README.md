@@ -20,21 +20,31 @@ samples/priority-demo/
   ReportService.Samples.PriorityDemo/   the console project (the code)
   templates/invoice-batch/              the example's own copy of the batch package
   templates/invoice-qr/                 the example's own copy of the one-page package
-  data/                                 generated report data, kept (git-ignored)
+  data/                                 the committed reference data (covering run 5)
   output/                               the PDFs, written per success (git-ignored)
   README.md
 ```
 
 The example is self-contained: it carries its own copies of the two template
-packages under `templates/`, generates its data into `data/` and keeps it, and
-writes the N + 1 PDFs into `output/`. It therefore duplicates the packages under
-[`../templates/`](../templates/), which stay in place for the other docs and are
-not moved or changed; the duplication is deliberate and accepted. The
-`invoice-batch` copy carries the multi-block numbering contract, the packaged
-Liberation Sans font and its notice.
+packages under `templates/` and its reference data under `data/` (committed, see
+below), and writes the N + 1 PDFs into `output/`. It therefore duplicates the
+packages under [`../templates/`](../templates/), which stay in place for the
+other docs and are not moved or changed; the duplication is deliberate and
+accepted. The `invoice-batch` copy carries the multi-block numbering contract,
+the packaged Liberation Sans font and its notice.
 
 A run from **any directory** leaves the templates, the data and the PDFs in the
 example; every option can be overridden.
+
+### The committed data
+
+`data/` carries the four files of the example's covering run 5
+(US-000.BOLT-132, 2026-11-29) — `batch-low.json` (5,000 invoices) and
+`one-page-1.json` … `one-page-3.json` — committed as the example's reference,
+so a demo starts with its data ready. A run generates the files again **in
+place**: the header's `batchId` and `generatedAt` differ on every run, so
+`data/` is expected to show as modified after a run — commit the new
+reference or restore it. The PDFs in `output/` stay git-ignored.
 
 ## Prerequisites
 
@@ -70,8 +80,8 @@ dotnet run --project <repository>/samples/priority-demo/ReportService.Samples.Pr
 ```
 
 The run publishes the example's own template copies, writes the generated data to
-`samples/priority-demo/data/` (kept), and writes the PDFs to
-`samples/priority-demo/output/` as each job succeeds.
+`samples/priority-demo/data/` (overwriting the committed reference), and writes
+the PDFs to `samples/priority-demo/output/` as each job succeeds.
 
 ### Options
 
@@ -120,7 +130,8 @@ republishes a version — clear an older source or publish under a new version).
    template source, idempotently.
 2. Generates one batch of 5,000 invoice records into `data/batch-low.json` and N
    one-page documents into `data/one-page-1.json` … `data/one-page-<M>.json`,
-   each with a distinct invoice number and customer. The files are **kept**.
+   each with a distinct invoice number and customer. The files are **kept** — a
+   run overwrites the committed reference.
 3. Uploads the batch and all N one-page documents and waits until every upload is
    `ready` before submitting any job.
 4. Submits the batch at `low`, and waits until it is `running` with stage
