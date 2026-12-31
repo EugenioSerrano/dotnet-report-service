@@ -92,7 +92,7 @@ dotnet-report-service/
 │   ├── pdf-oracle/           The judge's image: the independent reader, its text tools and the accepted licence record
 │   ├── pdf-reader-agreement/  The re-run of the PDF reader agreement: reads the agreed document set with the product's reader and compares the readings
 │   └── test/                  The test runner: one command per test level
-├── spikes/                    Stage 0 experiments (not part of the product)
+├── spikes/                    Stage 0 experiments (not part of the product), with a solution of their own
 ├── artifacts/                 Local build and test output, test results included (git-ignored, never committed)
 ├── .storage/                  Object storage root of the local composition (git-ignored, never committed)
 ├── .template-source/          Template source root of the local composition (git-ignored, never committed)
@@ -137,7 +137,9 @@ Product and test projects are added to `dotnet-report-service.slnx` under the
 `src` and `tests` solution folders (`dotnet sln add <path> --solution-folder src`);
 sample tools go under the `samples` solution folder (their tests under
 `tests/Samples`) and engineering tools under the `eng` solution folder, so they
-build with the same rules. Spikes are never added.
+build with the same rules. Spikes are never added: their projects go in
+`spikes/dotnet-report-service-spikes.slnx`, under a solution folder named after
+the spike's folder.
 
 ## Commands
 

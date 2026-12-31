@@ -1,0 +1,55 @@
+<Solution>
+  <Folder Name="/01-streaming-data/">
+    <Project Path="01-streaming-data/StreamingDataSpike/StreamingDataSpike.csproj" />
+  </Folder>
+  <Folder Name="/02-pdf-layout/">
+    <Project Path="02-pdf-layout/PdfLayoutSpike/PdfLayoutSpike.csproj" />
+  </Folder>
+  <Folder Name="/03-pdf-assembly/">
+    <Project Path="03-pdf-assembly/PdfAssemblySpike/PdfAssemblySpike.csproj" />
+  </Folder>
+  <Folder Name="/04-xlsx-writer/">
+    <Project Path="04-xlsx-writer/XlsxWriterSpike/XlsxWriterSpike.csproj" />
+  </Folder>
+  <Folder Name="/05-markdown/">
+    <Project Path="05-markdown/MarkdownSpike.csproj" />
+  </Folder>
+  <Folder Name="/06-pdf-assembly-chromium-parts/">
+    <Project Path="06-pdf-assembly-chromium-parts/PdfAssemblySpike/PdfAssemblySpike.csproj" />
+    <Project Path="06-pdf-assembly-chromium-parts/PdfLayoutSpike/PdfLayoutSpike.csproj" />
+  </Folder>
+  <Folder Name="/07-native-tall-rows/">
+    <Project Path="07-native-tall-rows/NativeLayoutSpike/NativeLayoutSpike.csproj" />
+    <Project Path="07-native-tall-rows/PaginationFixtures/PaginationFixtures.csproj" />
+    <Project Path="07-native-tall-rows/TextIntegrityCheck/TextIntegrityCheck.csproj" />
+  </Folder>
+  <Folder Name="/08-pagedjs-pre-split/">
+    <Project Path="08-pagedjs-pre-split/PreSplitLayoutSpike/PreSplitLayoutSpike.csproj" />
+  </Folder>
+  <Folder Name="/09-two-pass-page-subtotals/">
+    <Project Path="09-two-pass-page-subtotals/PageAccountingCheck/PageAccountingCheck.csproj" />
+    <Project Path="09-two-pass-page-subtotals/TwoPassSpike/TwoPassSpike.csproj" />
+  </Folder>
+  <Folder Name="/10-pagedjs-table-strict-accounting/">
+    <Project Path="10-pagedjs-table-strict-accounting/PagedMarkupSpike/PagedMarkupSpike.csproj" />
+    <Project Path="10-pagedjs-table-strict-accounting/StrictAccountingCheck/StrictAccountingCheck.csproj" />
+  </Folder>
+  <Folder Name="/11-row-end-link-threshold/">
+    <Project Path="11-row-end-link-threshold/RowEndSweep/RowEndSweep.csproj" />
+  </Folder>
+  <Folder Name="/12-group-continuity/">
+    <Project Path="12-group-continuity/GroupContinuityCheck/GroupContinuityCheck.csproj" />
+    <Project Path="12-group-continuity/GroupLayoutSpike/GroupLayoutSpike.csproj" />
+  </Folder>
+  <Folder Name="/13-group-continuity-across-blocks/">
+    <Project Path="13-group-continuity-across-blocks/CrossBlockCheck/CrossBlockCheck.csproj" />
+    <Project Path="13-group-continuity-across-blocks/CrossBlockLayoutSpike/CrossBlockLayoutSpike.csproj" />
+  </Folder>
+  <Folder Name="/14-group-rules-feasibility/">
+    <Project Path="14-group-rules-feasibility/GroupRulesCheck/GroupRulesCheck.csproj" />
+    <Project Path="14-group-rules-feasibility/GroupRulesSpike/GroupRulesSpike.csproj" />
+  </Folder>
+  <Folder Name="/15-pdf-reader-agreement/">
+    <Project Path="15-pdf-reader-agreement/ReaderAgreement/ReaderAgreement.csproj" />
+  </Folder>
+</Solution>
