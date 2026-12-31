@@ -9,6 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- `YamlDotNet` goes from 18.1.0 to 18.1.2, the first version without the high
+  severity advisory GHSA-r5w3-c3gf-w53h (CVE-2026-142212), which stopped the
+  build. The versions in `Directory.Packages.props` now also govern packages
+  that arrive only through another package, as this one does through Aspire. The
+  product's own code does not use the affected API, and template manifests are
+  read and refused as before.
 - A record may now be up to 2 MiB (it was 1 MiB), so a picture the producer has
   computed can travel in the record as a `data:` URI; a single token follows the
   record limit and the header stays at 1 MiB. Blocks still gather records up to
