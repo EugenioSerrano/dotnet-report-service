@@ -28,6 +28,18 @@ SLA.
 - Spikes are **not** added to `dotnet-report-service.slnx` and are never
   packaged or shipped.
 
+## Solution
+
+[`dotnet-report-service-spikes.slnx`](dotnet-report-service-spikes.slnx) opens
+every spike together, one solution folder per spike. From the repository root:
+
+```
+dotnet build spikes/dotnet-report-service-spikes.slnx -c Release
+```
+
+Add the projects of a new spike to it, under a solution folder named after the
+spike's folder.
+
 ## Build settings
 
 Spikes inherit the repository conventions, except that compiler warnings do

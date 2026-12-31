@@ -36,6 +36,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- The Stage 0 spikes have a solution of their own,
+  `spikes/dotnet-report-service-spikes.slnx`, which opens and builds the 23
+  projects of the 15 spikes together. The product solution does not change.
 - The template-authoring tool is packed as a .NET tool (`ReportService.TemplateAuthoring`,
   command `report-template`): a template author installs it from the built package with
   `dotnet tool install` and scaffolds and renders without the product source. The
