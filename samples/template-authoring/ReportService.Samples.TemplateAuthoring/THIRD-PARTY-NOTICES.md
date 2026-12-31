@@ -22,7 +22,7 @@ package itself is under the MIT licence.
 | Scriban | 7.5.1 | BSD-2-Clause |
 | Temporalio | 1.21.0 | MIT |
 | TimeZoneConverter | 7.2.0 | MIT |
-| YamlDotNet | 18.1.0 | MIT |
+| YamlDotNet | 18.1.2 | MIT |
 
 ## The Playwright driver
 

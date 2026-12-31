@@ -97,7 +97,7 @@ product ships it as the package bundles it:
 - Project: https://scriban.github.io/.
 - The licence text is reproduced in [BSD-2-Clause](#bsd-2-clause) below.
 
-## YamlDotNet 18.1.0
+## YamlDotNet 18.1.2
 
 - Licence: MIT — declared by the package's own metadata and published at
   https://licenses.nuget.org/MIT.
